@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branden Wong</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="../style.css" rel="stylesheet" type="text/css" media="all" />
+    
+</head>
+
+<body>
+    <section class="container-fluid col-sm-12 col-md-7 m-0 p-4 pt-1 navsection">
+            <nav>
+                <a href="../index.html">Home</a> 
+                <a href="../about.html">About</a>
+                <a href="../education.html">Education & Experience</a>
+                <a href="../projects.html">Projects</a><br> 
+            </nav>
+
+            <div class="hr1 col-sm-12 col-md-6">Homelab Server</div>
+            <h5>Server</h5>
+            <p>
+               It's amazing what Headless Linux and old outdated hardware can do. A lot of people underestimate how strong computers are: even the ones from 2012. We consider hardware outdated once it can't run the latest Windows operating system, but my secondhand frankenstein-ed HP elitedesk 800, an old workstation made for offices, with a i7-4790 (at 4.00 GHz) and 32gb of ddr3 ram currently runs 30+ docker containers for me, which I use daily. 
+            </p>
+            <img src="server.png" alt="server" width="300px">
+            <p>
+                So to answer a question all engineers have to wonder: what's the point? What solution was I trying to solve with this? What can a server even do? Well, a server is just a computer that is constantly running services. Services like, the "cloud": Google Drive or iCloud. Maybe even video and music streaming, like Spotify and Netflix. Websites, that need to be up 100% of the time. Or really anything that has constant uptime and provides someone with a service. The main problems I wanted to solve were: I wanted my own google drive/spotify. Something that I could access anywhere in the world. I'd just need to type in the domain name, like "mycloud.mydomain.com" and type in a password to get access to my files. Or have an IOS app that I could listen to/stream music from anywhere. So how did I do this, and what services do I actually run?
+            </p>
+            <h5>File storage</h5>
+            <p>
+                As it's name suggests, it's a lightweight file storage self-hosted app. I just need to go to my domain, enter in my credentials (I'll talk more about how I added multi factor authentication after this) and then I can drag and drop/download files from my server just like google drive. I have around 4 TBs of space I can use. Compared that to the $10/month for 2 TBs that google drive costs, and it makes sense why self-hosting is more popular nowadays.
+            </p>
+            <h5>Media and music streaming</h5>
+            <p>Jellyfin is a self-hosted media streaming app. You store videos, photos, music in your files, then jellyfin acts as the middleman/GUI for you to be able to access those things. Jellyfin is also what I use to listen to music everyday. I put music that I own onto my server's storage, then stream it from my phone.</p>
+            <p>In order to access my server, I use tailscale VPN to ssh into my machines at home. This additionally gives me the ability to access my services with just an IP address and a port number. Lets say, jellyfin is exposed on port 5000. And my tailscale ip is 100.12.34.56. As long as I was connected to Tailscale VPN, I'd just need to go to any browser and type "100.12.34.56:5000." While this is fine for most people (and even me most of the time) This didn't provide a solution to one of the main issues I wanted to solve. </p>
+            <p>"What if I wanted to access my files on a computer that didn't have tailscale VPN? How would I access my files?" For example, a school computer, that would not let me install tailscale VPN? I wanted to be able to be on any computer in the world, open google, type in my website name, and then be able to log in just like I'd be logging into google drive.</p>
+            <p>To solve that problem, I used a reverse proxy called Nginx Proxy Manager. On my router, I port forwarded 443 (I didn't need port 80, because I used DNS-01 challenge to get SSL certificates via Let's Encrypt) and using that port, I was able to securely attach multiple subdomains. In order to have more secure authentication, I used authentik which added MFA before accessing any subdomain on my domain. </p>
+            <img src="unnamed.png" alt="authentik 1">
+            <img src="unnamed2.png" alt="authentik 2">
+            <p>A lot of my remaining services are monitoring services which check hardware temperature and also container health. As for energy efficiency to have the server on, the HP elitedesk 800 is a rather energy efficient. I'd estimate my usual power draw is 25-35 Watts, which when using the energy rate of 30 cents per kWh, is 0.035 kW * 24 hours * 30 days * $0.30 = $7.56 per month at the maximum. </p>
+
+            <h5>Closing statement</h5>
+            <p>It really is amazing what old hardware we consider redundant can do. With just a bit of networking and a lot of learning Linux it's amazing what is capable. </p>
+
+            <footer>Email: <a href="mailto:wongbranden887@gmail.com">wongbranden887@gmail.com</a> | <a href="https://www.linkedin.com/in/branden-wong-670544383/">Linkedin</a></footer>
+    </section>
+</body>
+</html>
